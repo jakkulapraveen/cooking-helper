@@ -1,0 +1,23 @@
+.navbar {
+  background: #fffbe6;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0e6d2;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e67e22;
+  text-decoration: none;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.footer {
+  background: #f8f8f8;
+  padding: 1rem 0;
+  text-align: center;
+  color: #888;
+  border-top: 1px solid #eee;
+}

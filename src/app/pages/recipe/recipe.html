@@ -1,0 +1,53 @@
+<section class="recipe-container">
+
+  <ng-container *ngIf="recipe; else noRecipe">
+
+    <h1 id="recipe-title">{{ recipe.name }}</h1>
+
+    <p id="rating-text" class="rating">
+      {{ ratingText }}
+    </p>
+
+    <h2>Ingredients</h2>
+
+    <ul id="ingredient-list">
+      <li *ngFor="let ingredient of recipe.ingredients">
+        {{ ingredient }}
+      </li>
+    </ul>
+
+    <h2>Steps</h2>
+
+    <ol id="step-list">
+      <li *ngFor="let step of stepList">
+        {{ step }}
+      </li>
+    </ol>
+
+    <div class="actions">
+      <a
+        id="guide-link"
+        [routerLink]="['/guide', recipe.id]"
+        class="start-btn"
+      >
+        Start Cooking →
+      </a>
+    </div>
+
+  </ng-container>
+
+  <ng-template #noRecipe>
+
+    <h1>{{ loading ? 'Loading...' : 'Recipe' }}</h1>
+
+    <p *ngIf="loading">
+      Fetching recipe details...
+    </p>
+
+    <p *ngIf="!loading && error" class="error">
+      {{ error }}
+    </p>
+
+  </ng-template>
+
+</section>

@@ -1,0 +1,99 @@
+<section class="search-section">
+  <h1>Find a Recipe</h1>
+  <p>Enter ingredients to search for recipes. Separate multiple items with commas.</p>
+
+  <form class="search-form" (submit)="onSearch($event)">
+    <input
+      type="text"
+      id="ingredient-input"
+      name="ingredients"
+      placeholder="e.g. chicken, rice, garlic"
+      [formControl]="searchControl"
+      required
+    />
+    <button type="submit" [disabled]="loadingSearch">
+      {{ loadingSearch ? 'Searching...' : 'Search' }}
+    </button>
+  </form>
+
+  <p *ngIf="searchError" class="error">
+    {{ searchError }}
+  </p>
+</section>
+
+<section *ngIf="hasSearched" class="results-section">
+  <h2>Search Results</h2>
+
+  <p *ngIf="loadingSearch">Searching recipes...</p>
+
+  <ul id="results-list">
+    <li *ngIf="!loadingSearch && !searchError && searchResults.length === 0">
+      No matching recipes found.
+    </li>
+
+    <li *ngFor="let recipe of searchResults; trackBy: trackByRecipeId">
+      <a [routerLink]="['/recipe', recipe.id]">
+        {{ recipe.name }}
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="popular-section">
+  <h2>Popular Recipes</h2>
+
+  <ul id="popular-recipes">
+    <li *ngIf="loadingPopular">
+      Loading popular recipes...
+    </li>
+
+    <li *ngIf="!loadingPopular && popularError">
+      {{ popularError }}
+    </li>
+
+    <li *ngFor="let recipe of popularRecipes; trackBy: trackByRecipeId">
+      <a [routerLink]="['/recipe', recipe.id]">
+        {{ recipe.name }}
+      </a>
+
+      <span
+        class="rating"
+        *ngIf="recipe.average_rating !== null && recipe.average_rating !== undefined"
+      >
+        (⭐ {{ recipe.average_rating }})
+      </span>
+    </li>
+  </ul>
+</section>
+
+<section class="random-section">
+  <h2>Feeling Lucky?</h2>
+
+  <button
+    id="random-recipe-btn"
+    type="button"
+    (click)="fetchRandomRecipe()"
+    [disabled]="loadingRandom"
+  >
+    {{ loadingRandom ? 'Fetching...' : 'Get a Random Recipe' }}
+  </button>
+
+  <div *ngIf="randomRecipe" id="random-recipe" class="random-result">
+    <h3>{{ randomRecipe.name }}</h3>
+
+    <p>
+      <strong>Ingredients:</strong>
+      {{ randomRecipe.ingredients.join(', ') }}
+    </p>
+
+    <p>
+      <a [routerLink]="['/recipe', randomRecipe.id]">
+        View Full Recipe
+      </a>
+    </p>
+  </div>
+
+  <p *ngIf="randomError" class="error">
+    {{ randomError }}
+  </p>
+</section>

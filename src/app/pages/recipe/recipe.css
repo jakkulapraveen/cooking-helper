@@ -1,0 +1,39 @@
+.recipe-container {
+  padding: 1rem;
+}
+.recipe-container h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+.rating {
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+ul,
+ol {
+  padding-left: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+ul li,
+ol li {
+  margin-bottom: 0.5rem;
+}
+.actions {
+  text-align: right;
+  margin-top: 2rem;
+}
+
+.start-btn {
+  background-color: #4caf50;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.start-btn:hover {
+  background-color: #45a049;
+}

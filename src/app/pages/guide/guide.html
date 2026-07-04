@@ -1,0 +1,93 @@
+<section class="guide-container">
+
+  <h1 id="recipe-name">{{ recipeName }}</h1>
+
+  <div class="step-box">
+
+    <p id="current-step-text">
+      {{ currentStepText }}
+    </p>
+
+    <div class="step-controls">
+
+      <button
+        id="prev-step"
+        type="button"
+        (click)="onPrevStep()"
+        [disabled]="loading || currentIndex === 0 || completed">
+        ← Prev
+      </button>
+
+      <button
+        id="play-tts"
+        type="button"
+        (click)="playCurrentTts()"
+        [disabled]="loading || completed || !steps.length">
+        🔊 Read Step
+      </button>
+
+      <button
+        id="next-step"
+        type="button"
+        (click)="onNextStep()"
+        [disabled]="loading || completed || !steps.length">
+        {{ currentIndex === steps.length - 1 ? 'Finish' : 'Next →' }}
+      </button>
+
+    </div>
+
+    <p class="keyboard-hint">
+      <small>
+        Tip: Use <kbd>←</kbd> <kbd>→</kbd> arrows to navigate and
+        <kbd>Space</kbd> to hear the step.
+      </small>
+    </p>
+
+    <p *ngIf="error" class="error">
+      {{ error }}
+    </p>
+
+  </div>
+
+  <div id="timer-box" class="timer-box" *ngIf="timerVisible">
+    <p>
+      <strong>Timer:</strong>
+      <span id="timer-countdown">{{ timerRemaining }}</span>
+      seconds remaining
+    </p>
+  </div>
+
+  <p *ngIf="completed" class="success">
+    Recipe completed! 🎉
+  </p>
+
+  <div
+    id="rating-form"
+    class="rating-form"
+    *ngIf="completed && !loading && !error">
+
+    <h2>Rate this Recipe</h2>
+
+    <div id="star-rating" class="stars">
+      <span
+        *ngFor="let star of stars"
+        [class.hovered]="hoveredRating >= star"
+        [class.selected]="selectedRating >= star"
+        (mouseover)="onStarHover(star)"
+        (mouseout)="onStarLeave()"
+        (click)="onRate(star)"
+        [style.pointer-events]="ratingLocked ? 'none' : null">
+        ★
+      </span>
+    </div>
+
+    <p
+      id="rating-feedback"
+      class="success"
+      *ngIf="ratingFeedback">
+      {{ ratingFeedback }}
+    </p>
+
+  </div>
+
+</section>

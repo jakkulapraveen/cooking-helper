@@ -1,0 +1,84 @@
+.guide-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  margin-bottom: 1rem;
+}
+.step-box {
+  background-color: #f4f4f4;
+  padding: 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.step-controls {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.step-controls button {
+  flex: 1;
+  padding: 0.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 4px;
+}
+
+.step-controls button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.keyboard-hint {
+  margin-top: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+kbd {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+.timer-box {
+  margin-bottom: 2rem;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  padding: 1rem;
+  border-radius: 5px;
+}
+.rating-form {
+  margin-top: 2rem;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+}
+
+.stars {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  user-select: none;
+}
+
+.stars span {
+  padding: 0 0.2rem;
+}
+
+.stars span:hover,
+.stars span.hovered,
+.stars span.selected {
+  color: #f39c12;
+}
+
+.success {
+  color: green;
+  margin-top: 1rem;
+}
